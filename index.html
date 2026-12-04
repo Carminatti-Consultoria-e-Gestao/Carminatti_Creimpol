@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apresentação interativa da Carminatti Consultoria e Gestão para a Creimpol Distribuidora.">
+  <title>Carminatti Consultoria e Gestão | Apresentação para a Creimpol</title>
+  <style>
+    :root {
+      --navy: #10243a;
+      --navy-2: #183550;
+      --red: #c6323a;
+      --white: #ffffff;
+      --mist: #eef1f4;
+      --slate: #647488;
+      --line: #dce3e9;
+      --shadow: 0 18px 55px rgba(16, 36, 58, .12);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--navy); background: #f7f9fb; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); height: 100vh; min-height: 100vh; }
+    .sidebar { position: sticky; top: 0; height: 100vh; padding: 34px 22px; color: var(--white); background: var(--navy); overflow: auto; }
+    .brand { padding: 4px 12px 34px; border-bottom: 1px solid rgba(255,255,255,.18); }
+    .brand strong { display: block; font-size: 25px; line-height: 1.1; letter-spacing: -.7px; }
+    .brand span { display: block; margin-top: 7px; color: #cbd6e1; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; }
+    .brand i { display: block; width: 46px; margin-top: 22px; border-top: 2px solid var(--red); }
+    .brand-logo { display: block; width: 192px; height: auto; margin-bottom: 18px; border-radius: 4px; }
+    .brand-fallback { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; color: var(--white); }
+    .brand-fallback .mark { display: grid; place-items: center; width: 38px; height: 38px; border: 3px solid var(--white); border-radius: 50%; font-size: 25px; line-height: 1; }
+    .brand-fallback .mark span { color: var(--red); font-size: 12px; }
+    .brand-fallback strong { display: block; font-size: 17px; line-height: 1; letter-spacing: 1px; }
+    .brand-fallback small { display: block; margin-top: 4px; color: #D7E0E8; font-size: 7px; letter-spacing: 1px; }
+    .nav { display: grid; gap: 6px; margin-top: 24px; }
+    .nav a { padding: 10px 12px; color: #d7e0e8; border-radius: 10px; text-decoration: none; font-size: 14px; }
+    .nav a:hover, .nav a.active { color: var(--white); background: rgba(255,255,255,.1); }
+    .side-note { margin: 40px 12px 0; color: #aebdca; font-size: 12px; line-height: 1.55; }
+    main { min-width: 0; height: 100vh; overflow-y: auto; overflow-x: hidden; }
+    .hero { position: relative; height: 760px; min-height: 760px; display: flex; align-items: end; padding: clamp(42px, 8vw, 104px); color: var(--white); background: linear-gradient(135deg, #10243a 0%, #173b5d 67%, #10243a 100%); overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -12%; bottom: -38%; width: 64vw; height: 64vw; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.02); }
+    .hero::before { content: ""; position: absolute; inset: 0; opacity: .12; background: linear-gradient(154deg, transparent 0 56%, #fff 56.2% 56.5%, transparent 56.7%); }
+    .hero-content { position: relative; z-index: 1; max-width: 820px; }
+    .eyebrow { color: #f3aeb2; font-size: 12px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; letter-spacing: -.04em; line-height: 1.08; }
+    h1 { max-width: 850px; margin-top: 18px; font-size: clamp(42px, 7vw, 78px); }
+    h2 { font-size: clamp(30px, 4vw, 48px); }
+    h3 { font-size: 21px; }
+    .hero p { max-width: 670px; margin: 24px 0 0; color: #d8e3ec; font-size: clamp(18px, 2vw, 23px); line-height: 1.45; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+    .pill { display: inline-flex; padding: 8px 12px; color: #e9f0f5; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; font-size: 13px; }
+    section { max-width: 1180px; height: 100vh; min-height: 100vh; margin: 0 auto; padding: 72px clamp(24px, 6vw, 90px); overflow: hidden; scroll-margin-top: 18px; }
+    .hero { height: 100vh; min-height: 100vh; }
+    @supports (height: 100dvh) {
+      .shell, main, section, .hero { height: 100dvh; min-height: 100dvh; }
+    }
+    .section-head { max-width: 760px; margin-bottom: 42px; }
+    .section-head .eyebrow { color: var(--red); }
+    .section-head p { margin: 16px 0 0; color: var(--slate); font-size: 18px; }
+    #carminatti { padding-top: 58px; padding-bottom: 38px; }
+    #carminatti .section-head { margin-bottom: 25px; }
+    #carminatti .card { padding: 20px; }
+    #carminatti .card .tag { margin-bottom: 10px; }
+    #carminatti .card p { font-size: 15px; line-height: 1.45; }
+    #case { padding-top: 58px; padding-bottom: 38px; }
+    #case .section-head { max-width: 1000px; margin-bottom: 25px; }
+    #case .section-head h2 { font-size: clamp(34px, 3.2vw, 44px); white-space: nowrap; }
+    #case .case-layout { grid-template-columns: .78fr 1.22fr; }
+    #case .case-highlight { padding: 24px; }
+    #case .case-highlight h3 { font-size: 26px !important; }
+    #case .case-highlight p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; }
+    #case .case-highlight .case-reference { margin-top: 16px; color: #f3aeb2; font-size: 12px; line-height: 1.4; }
+    #case .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #case .step { min-height: 0; padding: 16px; }
+    #case .step h3 { font-size: 18px; }
+    #case .step p { font-size: 13px; line-height: 1.4; }
+    #simulador { padding-top: 58px; padding-bottom: 38px; }
+    #simulador .section-head { margin-bottom: 24px; }
+    #simulador .section-head p { margin-top: 10px; font-size: 16px; }
+    #simulador .controls { padding: 22px; }
+    #simulador label { margin-top: 12px; }
+    #simulador .result { padding: 24px; }
+    #simulador .result h3 { font-size: 18px; }
+    #simulador .result .big { margin: 6px 0; font-size: 46px; }
+    #simulador .result p { margin: 8px 0; font-size: 15px; line-height: 1.4; }
+    #simulador .map-demo { min-height: 206px; padding: 8px 14px; }
+    #simulador .map-demo svg { height: 188px; }
+    #simulador .map-demo .map-caption { bottom: 6px; font-size: 10px; }
+    #simulador .result .note { margin-top: 8px; padding: 9px 12px; font-size: 12px; line-height: 1.35; }
+    #metodologia { padding-top: 48px; padding-bottom: 28px; }
+    #metodologia .section-head { margin-bottom: 22px; }
+    #metodologia .timeline { gap: 8px; }
+    #metodologia .phase p { font-size: 12px; line-height: 1.28; }
+    #metodologia .grid-3 { gap: 12px; margin-top: 30px !important; }
+    #metodologia .card { padding: 16px; }
+    #metodologia .card p { margin-top: 6px; font-size: 12px; line-height: 1.25; }
+    #creimpol .section-head { margin-bottom: 22px; }
+    #creimpol .card { padding: 18px; }
+    #creimpol .card .tag { margin-bottom: 8px; }
+    #creimpol .card p { margin-top: 7px; font-size: 13px; line-height: 1.3; }
+    #creimpol .quote { padding: 16px 20px; font-size: 16px; }
+    main { scroll-snap-type: y mandatory; }
+    .hero, section, .cta, footer { scroll-snap-align: start; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 27px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 25px rgba(16,36,58,.045); }
+    .card p { margin: 11px 0 0; color: var(--slate); }
+    .card .tag { display: inline-block; margin-bottom: 18px; color: var(--red); font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .dark-section { max-width: none; color: var(--white); background: var(--navy); }
+    .dark-section .section-inner { max-width: 1180px; margin: 0 auto; padding: 0 clamp(24px, 6vw, 90px); }
+    .dark-section .section-head p { color: #c8d5df; }
+    .dark-section .card { color: var(--navy); }
+    .red-line { border-left: 8px solid var(--red); }
+    .quote { padding: 25px 28px; color: var(--navy); background: var(--mist); border-left: 6px solid var(--red); border-radius: 0 16px 16px 0; font-size: 20px; font-weight: 750; line-height: 1.4; }
+    .small { color: var(--slate); font-size: 13px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn { cursor: pointer; padding: 10px 15px; color: var(--navy); background: var(--white); border: 1px solid var(--line); border-radius: 999px; font-weight: 700; }
+    .tab-btn[aria-selected="true"] { color: var(--white); background: var(--red); border-color: var(--red); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .case-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; align-items: stretch; }
+    .case-highlight { display: flex; flex-direction: column; justify-content: space-between; padding: 31px; color: var(--white); background: var(--navy); border-radius: var(--radius); }
+    .case-highlight p { color: #d7e2eb; }
+    .case-highlight strong { color: #f5b0b3; }
+    .stepper { display: grid; gap: 12px; }
+    .step { display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: start; padding: 17px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+    .step-num { display: grid; place-items: center; width: 36px; height: 36px; color: var(--white); background: var(--red); border-radius: 50%; font-weight: 800; }
+    .step p { margin: 5px 0 0; color: var(--slate); font-size: 14px; }
+    .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .timeline::before { content: ""; position: absolute; top: 22px; right: 8%; left: 8%; height: 2px; background: #f1a5a9; }
+    .phase { position: relative; z-index: 1; padding: 0 10px; text-align: center; }
+    .phase-dot { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 15px; color: var(--white); background: var(--red); border: 6px solid #f9d5d7; border-radius: 50%; font-weight: 800; }
+    .phase p { margin: 7px 0 0; color: var(--slate); font-size: 14px; }
+    .simulator { display: grid; grid-template-columns: .85fr 1.15fr; gap: 28px; align-items: stretch; }
+    .controls { padding: 28px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    label { display: block; margin: 18px 0 6px; font-weight: 750; }
+    input[type="range"] { width: 100%; accent-color: var(--red); }
+    .value { color: var(--red); font-weight: 800; }
+    .result { display: flex; flex-direction: column; justify-content: space-between; padding: 32px; color: var(--white); background: var(--navy); border-radius: var(--radius); }
+    .result .big { margin: 12px 0; color: #fff; font-size: clamp(38px, 5vw, 66px); font-weight: 800; letter-spacing: -.06em; }
+    .result p { color: #d3dfe8; }
+    .result .note { padding: 12px 14px; color: #d3dfe8; background: rgba(255,255,255,.08); border-left: 4px solid var(--red); font-size: 13px; }
+    .map-demo { position: relative; min-height: 250px; padding: 20px; background: #f7f9fb; border: 1px solid var(--line); border-radius: 16px; }
+    .map-demo svg { display: block; width: 100%; height: 230px; }
+    .map-demo .rs-base { fill: #eef1f4; }
+    .map-demo .heat-spot { opacity: .94; transition: fill .3s ease, opacity .3s ease, transform .3s ease; transform-box: fill-box; transform-origin: center; }
+    .map-demo .heat-spot.selected { opacity: 1; stroke: var(--navy); stroke-width: 2; }
+    .map-demo .map-outline { fill: none; stroke: var(--navy); stroke-width: 2.4; pointer-events: none; }
+    .map-coverage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; margin-top: 2px; color: var(--slate); font-size: 10px; line-height: 1.2; }
+    .map-coverage span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .map-coverage b { color: var(--navy); }
+    .heat-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 4px; color: var(--slate); font-size: 11px; }
+    .heat-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .heat-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+    .map-demo .map-caption { position: absolute; right: 14px; bottom: 12px; color: var(--slate); font-size: 11px; }
+    .cta { padding: 72px clamp(24px, 6vw, 90px); color: var(--white); background: var(--red); }
+    .cta-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .cta-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+    .cta p { max-width: 650px; margin: 13px 0 0; color: #ffecee; font-size: 18px; }
+    .cta a { display: inline-block; padding: 14px 20px; color: var(--navy); background: var(--white); border-radius: 10px; text-decoration: none; font-weight: 800; white-space: nowrap; }
+    .cta a.secondary { color: var(--white); background: transparent; border: 1px solid rgba(255,255,255,.72); }
+    footer { padding: 28px clamp(24px, 6vw, 90px); color: #c8d4df; background: var(--navy); font-size: 13px; }
+    footer strong { color: var(--white); }
+    @media (max-width: 900px) {
+      .shell { display: block; height: auto; min-height: 100vh; }
+      main { height: auto; overflow: visible; }
+      .sidebar { position: sticky; z-index: 20; top: 0; height: auto; padding: 12px 14px 10px; box-shadow: 0 8px 18px rgba(16,36,58,.14); }
+      .brand { display: flex; align-items: center; padding: 0 4px 10px; }
+      .brand-logo, .brand-fallback { width: 162px; margin: 0; }
+      .brand-fallback { width: auto; }
+      .brand i { display: block; width: 30px; margin: 0 0 0 14px; }
+      .side-note { display: none; }
+      .nav { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 2px; scrollbar-width: thin; }
+      .nav a { flex: 0 0 auto; padding: 8px 10px; font-size: 13px; white-space: nowrap; }
+      .hero { height: auto; min-height: 650px; padding: 58px 24px; }
+      section { height: auto; min-height: calc(100vh - 104px); padding: 74px 24px; overflow: visible; }
+      @supports (height: 100dvh) { section { min-height: calc(100dvh - 104px); } }
+      .dark-section .section-inner { padding: 0 24px; }
+      .grid-3, .grid-2, .case-layout, .simulator { grid-template-columns: 1fr; }
+      #case .stepper { grid-template-columns: 1fr; }
+      #case .section-head h2 { white-space: normal; }
+      #case { min-height: auto; }
+      #case .case-layout { display: flex; flex-direction: column; gap: 16px; }
+      #case .case-highlight { min-height: 0; }
+      #case .stepper { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      #case .step { grid-template-columns: 36px minmax(0, 1fr); padding: 15px; }
+      #case .step h3 { font-size: 18px; line-height: 1.12; }
+      #case .step p { font-size: 14px; line-height: 1.4; }
+      .timeline { grid-template-columns: 1fr 1fr; gap: 30px 10px; }
+      .timeline::before { display: none; }
+      .cta-inner { display: block; }
+      .cta-actions { justify-content: flex-start; margin-top: 24px; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .brand-logo { width: 148px; }
+      .hero { min-height: calc(100vh - 105px); padding: 46px 20px 54px; }
+      @supports (height: 100dvh) { .hero { min-height: calc(100dvh - 105px); } }
+      h1 { font-size: clamp(38px, 12vw, 58px); }
+      h2 { font-size: 32px; }
+      .hero p, .section-head p { font-size: 16px; }
+      section { padding: 52px 18px; }
+      .dark-section .section-inner { padding: 0 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 14px; }
+      #case .section-head h2 { font-size: 32px; }
+      #case .case-highlight { padding: 22px; }
+      #case .case-highlight h3 { font-size: 25px !important; line-height: 1.12; }
+      #case .case-highlight p { font-size: 14px; line-height: 1.45; }
+      #case .step { grid-template-columns: 34px minmax(0, 1fr); padding: 14px; }
+      #case .step-num { width: 32px; height: 32px; }
+      #case .step h3 { font-size: 17px; }
+      #case .step p { font-size: 13px; }
+      .cta-actions { flex-direction: column; align-items: stretch; }
+      .cta-actions a { width: 100%; text-align: center; }
+      .timeline { grid-template-columns: 1fr; gap: 22px; }
+      .timeline::before { display: none; }
+      .simulator { gap: 16px; }
+      .controls, .result { padding: 20px; }
+      #simulador .result .big { font-size: 40px; }
+      #simulador .map-demo svg { height: 190px; }
+      .map-coverage { font-size: 9px; }
+      .heat-legend { gap: 6px 10px; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .card, .tab-btn, .nav a, .cta a { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+      .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+      .cta a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16,36,58,.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navegação da apresentação">
+      <div class="brand"><img class="brand-logo" src="carminatti-logo-navy.png" alt="Carminatti Consultoria e Gestão" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="brand-fallback" hidden><b class="mark">C<span>▶</span></b><span><strong>CARMINATTI</strong><small>CONSULTORIA E GESTÃO</small></span></span><i></i></div>
+      <nav class="nav">
+        <a href="#inicio" class="active">Início</a>
+        <a href="#carminatti">A Carminatti</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#case">Case NBK</a>
+        <a href="#metodologia">Como trabalhamos</a>
+        <a href="#creimpol">Creimpol</a>
+        <a href="#simulador">Simulador</a>
+      </nav>
+      <p class="side-note">Clareza para decidir.<br>Direção para crescer.</p>
+    </aside>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-content">
+          <div class="eyebrow">Apresentação institucional · dezembro de 2026</div>
+          <h1>Gestão, processos e dados para transformar operação em direção.</h1>
+          <p>Uma visão geral da Carminatti Consultoria e Gestão e de como podemos apoiar empresas que precisam organizar informações, simplificar rotinas e tomar decisões com mais clareza.</p>
+          <div class="hero-meta"><span class="pill">Gestão personalizada</span><span class="pill">Inteligência de mercado</span><span class="pill">Dados para decidir</span><span class="pill">Processos que funcionam</span></div>
+        </div>
+      </section>
+
+      <section id="carminatti">
+        <div class="section-head"><div class="eyebrow">O que fazemos</div><h2>Gestão para cada negócio.</h2><p>A Carminatti combina gestão, processos, inteligência de mercado e tecnologia para apoiar decisões sem impor um modelo pronto.</p></div>
+        <div class="grid-2">
+          <article class="card"><span class="tag">01 · Gestão</span><h3>Organizar para enxergar</h3><p>Mapeamento de rotinas, responsabilidades, informações e pontos de decisão para reduzir ruído e retrabalho.</p></article>
+          <article class="card"><span class="tag">02 · Processos</span><h3>Simplificar para executar</h3><p>Desenho e implantação de processos administrativos, financeiros e operacionais adequados ao estágio da empresa.</p></article>
+          <article class="card"><span class="tag">03 · Inteligência</span><h3>Encontrar novas direções</h3><p>Análise de clientes, regiões, produtos e oportunidades para apoiar decisões comerciais e direcionar novos rumos.</p></article>
+          <article class="card"><span class="tag">04 · Tecnologia</span><h3>Personalizar para evoluir</h3><p>Planilhas, dashboards, automações e sistemas leves, criados conforme a necessidade real do time.</p></article>
+        </div>
+        <div class="quote" style="margin-top:22px;padding:18px 22px;font-size:17px">A proposta é transformar dados, mercado e rotinas em informações úteis para a gestão.</div>
+      </section>
+
+      <section class="dark-section" id="experiencia">
+        <div class="section-inner">
+          <div class="section-head"><div class="eyebrow">Experiência aplicada</div><h2>Experiência para analisar, direcionar e estruturar.</h2><p>Ao longo de mais de 15 anos, Deborah Carminatti atuou diretamente em projetos de dados, inteligência comercial, processos e tecnologia.</p></div>
+          <div class="tabs" role="tablist" aria-label="Experiências por segmento">
+            <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-financeiro" id="btn-financeiro">Financeiro</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-varejo" id="btn-varejo">Varejo e cartões</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-industria" id="btn-industria">Indústria</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-agro" id="btn-agro">Agronegócio</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-cobranca" id="btn-cobranca">Cobrança</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-operacao" id="btn-operacao">Operações</button>
+          </div>
+          <div id="tab-financeiro" class="tab-panel active" role="tabpanel" aria-labelledby="btn-financeiro"><div class="grid-2"><article class="card"><h3>Promotora de empréstimos</h3><p>Atuação na área comercial de uma instituição financeira, analisando dados para identificar onde a operação estava performando bem ou mal.</p></article><article class="card"><h3>Direcionamento para a gestão</h3><p>Consolidação das informações para apoiar o conselho na definição de onde atuar, quais pontos priorizar e como direcionar a operação.</p></article></div></div>
+          <div id="tab-varejo" class="tab-panel" role="tabpanel" aria-labelledby="btn-varejo"><div class="grid-2"><article class="card"><h3>Administradora de cartões</h3><p>Atuação em uma administradora de cartões ligada a uma grande rede de supermercados, analisando o comportamento de clientes que utilizavam pouco ou deixaram de utilizar o cartão.</p></article><article class="card"><h3>Campanhas e leads</h3><p>Identificação de perfis para campanhas, geração de leads a partir da base existente e análise de comportamentos de pagamento e uso do cartão.</p></article></div></div>
+          <div id="tab-industria" class="tab-panel" role="tabpanel" aria-labelledby="btn-industria"><div class="grid-2"><article class="card"><h3>Fábrica de aromatizantes</h3><p>Consolidação de dados para compreender onde havia perdas, gargalos e pontos de ineficiência na operação.</p></article><article class="card"><h3>Painéis para a operação</h3><p>Criação de painéis para apoiar a gestão operacional e tornar os problemas mais visíveis para quem precisava agir.</p></article></div></div>
+          <div id="tab-agro" class="tab-panel" role="tabpanel" aria-labelledby="btn-agro"><div class="grid-2"><article class="card"><h3>Direcionamento comercial</h3><p>Estruturação de dados para identificar onde a empresa não estava vendendo, quais clientes ainda não eram atendidos e quais oportunidades estavam abertas.</p></article><article class="card"><h3>Integração de áreas</h3><p>Depois, o trabalho se estendeu às áreas de TI, financeiro e RH, organizando as informações já existentes dentro da empresa.</p></article></div></div>
+          <div id="tab-cobranca" class="tab-panel" role="tabpanel" aria-labelledby="btn-cobranca"><div class="grid-2"><article class="card"><h3>Relatórios de cobrança</h3><p>Automatização de relatórios enviados aos clientes e usados para acompanhar carteiras inadimplentes.</p></article><article class="card"><h3>Interface tecnológica</h3><p>Rotinas que levavam três ou quatro dias passaram a ser estruturadas com tecnologia e automação, reduzindo trabalho manual.</p></article></div></div>
+          <div id="tab-operacao" class="tab-panel" role="tabpanel" aria-labelledby="btn-operacao"><div class="grid-2"><article class="card"><h3>Gestão e tecnologia juntas</h3><p>Além da experiência administrativa, Deborah atuou como Tech Lead, conectando a visão de negócio com a construção de soluções tecnológicas.</p></article><article class="card"><h3>Sem receita pronta</h3><p>O método parte do diagnóstico e evolui de acordo com a maturidade, os recursos e as prioridades de cada empresa.</p></article></div></div>
+          <p class="small" style="margin-top:25px;color:#b9c8d4">As experiências acima foram conduzidas diretamente por Deborah Carminatti. Os nomes de algumas empresas não são divulgados porque os projetos foram realizados por meio de outra consultoria e estão protegidos por compromissos de confidencialidade.</p>
+        </div>
+      </section>
+
+      <section id="case">
+        <div class="section-head"><div class="eyebrow">Experiência autorizada</div><h2>Case NBK: estruturação e automação.</h2><p>Um exemplo de projeto que pode ser apresentado como referência, com autorização para contato.</p></div>
+        <div class="case-layout">
+          <div class="case-highlight"><div><span class="eyebrow">NBK</span><h3 style="font-size:30px;margin-top:18px">Distribuidora de móveis corporativos</h3><p>Atuação com venda para atacado e varejo, em uma operação que precisava transformar rotinas dispersas em uma estrutura administrativo-financeira funcional.</p><p>Além dos processos, houve apoio na cobrança de clientes e na organização das informações de inadimplência.</p><p class="case-reference">Referência disponível mediante autorização. O contato do responsável poderá ser compartilhado diretamente com a Creimpol.</p></div></div>
+          <div class="stepper">
+            <div class="step"><div class="step-num">1</div><div><h3>Diagnóstico da operação</h3><p>Entendimento das rotinas existentes, necessidades do negócio, responsabilidades e pontos de falha.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div><h3>Desenho dos processos</h3><p>Estabelecimento das rotinas administrativas e financeiras, com definição de fluxos, controles e responsabilidades.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div><h3>Troca e adequação do sistema</h3><p>Substituição do sistema anterior por uma solução mais aderente à realidade e às necessidades da empresa.</p></div></div>
+            <div class="step"><div class="step-num">4</div><div><h3>Cobrança e inadimplência</h3><p>Automatização de relatórios de cobrança para apoiar o acompanhamento dos clientes inadimplentes.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="metodologia">
+          <div class="section-head"><div class="eyebrow">Como trabalhamos</div><h2>Cada projeto, uma solução sob medida.</h2><p>O escopo, o prazo e o nível de envolvimento variam conforme a maturidade do negócio, a qualidade dos dados disponíveis e a prioridade identificada no diagnóstico.</p></div>
+        <div class="timeline">
+          <article class="phase"><div class="phase-dot">1</div><h3>Diagnóstico</h3><p>Entender o negócio, as rotinas, as fontes e o problema que precisa ser resolvido.</p></article>
+          <article class="phase"><div class="phase-dot">2</div><h3>Desenho</h3><p>Definir escopo, entregas, indicadores, responsáveis e a solução mais adequada.</p></article>
+          <article class="phase"><div class="phase-dot">3</div><h3>Implantação</h3><p>Construir, organizar e colocar a solução em uso com acompanhamento próximo.</p></article>
+          <article class="phase"><div class="phase-dot">4</div><h3>Evolução</h3><p>Ajustar a ferramenta e os processos conforme o uso e as novas necessidades.</p></article>
+        </div>
+        <div class="grid-3" style="margin-top:55px">
+          <article class="card red-line"><h3>Prazo</h3><p>Definido após o diagnóstico. Projetos menores podem ser entregues em ciclos curtos; estruturas mais amplas são divididas em etapas.</p></article>
+          <article class="card red-line"><h3>Condições</h3><p>O modelo comercial é definido conforme o escopo e as entregas, com todas as condições apresentadas previamente na proposta.</p></article>
+          <article class="card red-line"><h3>Formato</h3><p>Consultoria por projeto, por etapa ou apoio recorrente, conforme a necessidade e o nível de autonomia desejado pelo cliente.</p></article>
+        </div>
+      </section>
+
+      <section class="dark-section" id="creimpol">
+        <div class="section-inner">
+          <div class="section-head"><div class="eyebrow">Sugestões para a Creimpol</div><h2>Dados para encontrar oportunidades e reduzir desperdícios</h2><p>Estas são frentes que podemos avaliar junto à Creimpol, sem pressupor um diagnóstico concluído. O desenho final depende das fontes de dados, das rotinas e das prioridades do negócio.</p></div>
+          <div class="grid-2">
+            <article class="card"><span class="tag">Mercado</span><h3>Regiões e oportunidades</h3><p>Cruzar vendas, clientes e regiões para identificar áreas pouco atendidas, clientes inativos e oportunidades de expansão.</p></article>
+            <article class="card"><span class="tag">Processos</span><h3>Gargalos e custos</h3><p>Mapear retrabalho, etapas com custo alto e pontos de espera para redesenhar rotinas e melhorar o fluxo da operação.</p></article>
+            <article class="card"><span class="tag">Automação</span><h3>Menos tarefa manual</h3><p>Automatizar atividades feitas em planilhas ou repetidas entre planilhas e sistemas, reduzindo digitação e erros.</p></article>
+            <article class="card"><span class="tag">Dados</span><h3>Base para cruzar informações</h3><p>Organizar e fortalecer o banco de dados para relacionar clientes, produtos, vendas, margem e desempenho comercial.</p></article>
+          </div>
+          <div class="quote" style="margin-top:18px">A proposta pode começar por uma frente prioritária e evoluir conforme a empresa valida os ganhos de organização, automação e visibilidade.</div>
+        </div>
+      </section>
+
+      <section id="simulador" style="background:var(--mist);max-width:none">
+        <div style="max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,90px)">
+          <div class="section-head"><div class="eyebrow">Demonstração interativa</div><h2>Simule uma expansão regional.</h2><p>Exemplo fictício de como a inteligência de mercado pode estimar o impacto de conquistar novos clientes em uma região.</p></div>
+          <div class="simulator">
+            <div class="controls">
+              <h3>Se a Creimpol conquistasse...</h3>
+              <label for="regiao">Região analisada</label>
+              <select id="regiao" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--navy);background:#fff;font:inherit">
+                <option value="Metropolitana">Região Metropolitana</option>
+                <option value="Serra">Serra Gaúcha</option>
+                <option value="Norte">Norte do Estado</option>
+                <option value="Sul">Sul do Estado</option>
+              </select>
+              <label for="clientes">Novos clientes ativos: <span id="clientesLabel" class="value">20</span></label>
+              <input id="clientes" type="range" min="5" max="100" value="20" step="5">
+              <label for="ticket">Ticket médio mensal: <span id="ticketLabel" class="value">R$ 3.000</span></label>
+              <input id="ticket" type="range" min="500" max="10000" value="3000" step="250">
+              <p class="small">A simulação multiplica novos clientes pelo ticket médio mensal. As cores do mapa são ilustrativas e mostram como priorizar regiões.</p>
+            </div>
+            <div class="result">
+              <div><span class="eyebrow">Mapa comercial demonstrativo</span><h3 style="margin-top:15px">Potencial mensal estimado</h3><div class="big" id="resultado">R$ 60 mil</div><p id="resultadoTexto">Se a Creimpol conquistasse 20 novos clientes na Região Metropolitana, com ticket médio mensal de R$ 3.000.</p></div>
+              <div class="map-demo" aria-label="Mapa de cobertura comercial do Rio Grande do Sul"><svg viewBox="0 0 390 320" role="img" aria-label="Mapa do Rio Grande do Sul com mapa de calor demonstrativo de cobertura comercial"><defs><path id="rs-shape" d="M355.7,113.6 L310.5,189.7 L255.0,235.2 L257.7,224.8 L253.5,218.6 L264.5,221.8 L282.2,211.4 L282.6,205.3 L289.6,205.3 L293.8,187.5 L301.6,186.6 L302.2,180.4 L313.5,174.0 L312.8,157.3 L318.9,162.8 L318.0,150.6 L303.8,160.8 L290.2,150.2 L288.2,142.3 L288.3,155.2 L296.8,157.8 L288.1,166.1 L288.8,176.9 L285.3,169.2 L285.1,179.5 L279.5,181.9 L282.1,188.6 L274.5,190.8 L274.6,196.2 L261.2,198.5 L256.9,214.3 L248.6,216.9 L253.4,225.5 L247.7,229.6 L252.8,225.7 L254.7,235.2 L245.2,242.8 L231.5,274.9 L198.8,302.0 L192.9,297.6 L197.5,276.0 L204.5,274.6 L210.3,261.2 L226.3,264.1 L233.3,249.8 L228.7,240.9 L231.8,233.5 L225.3,236.2 L227.5,243.8 L212.1,255.4 L199.1,252.4 L188.2,243.8 L183.9,230.8 L168.8,224.4 L148.2,204.3 L120.3,196.0 L105.9,177.8 L87.5,188.3 L87.0,175.8 L53.6,146.8 L42.4,146.0 L36.1,154.6 L18.0,150.5 L53.9,119.5 L62.8,104.8 L70.2,102.9 L93.2,72.5 L100.9,75.3 L97.7,67.5 L129.0,51.1 L127.1,47.7 L133.3,47.5 L138.4,37.3 L161.0,33.6 L165.8,25.4 L178.4,19.9 L188.3,24.0 L199.8,18.4 L202.4,23.9 L214.4,18.0 L216.6,24.0 L251.2,26.2 L263.0,36.7 L273.9,35.4 L297.1,50.0 L316.8,73.8 L353.4,76.7 L356.4,83.7 L346.1,88.1 L345.0,104.7 L335.9,110.3 L341.8,114.7 L338.5,110.7 L345.3,108.2 L355.7,113.6 Z"></path><clipPath id="rs-clip"><use href="#rs-shape"></use></clipPath></defs><use href="#rs-shape" class="rs-base"></use><g clip-path="url(#rs-clip)"><ellipse id="heat-norte" class="heat-spot" cx="172" cy="82" rx="76" ry="55" fill="#F0C552"></ellipse><ellipse id="heat-serra" class="heat-spot" cx="282" cy="99" rx="72" ry="52" fill="#F0C552"></ellipse><ellipse id="heat-metropolitana" class="heat-spot" cx="291" cy="158" rx="70" ry="58" fill="#5AAF78"></ellipse><ellipse id="heat-sul" class="heat-spot" cx="192" cy="236" rx="72" ry="62" fill="#D75252"></ellipse></g><use href="#rs-shape" class="map-outline"></use><circle id="opportunity-dot" cx="291" cy="158" r="7" fill="#C6323A"></circle></svg><div class="map-coverage"><span id="status-norte">● <b>Norte</b> · Cobertura média</span><span id="status-serra">● <b>Serra</b> · Cobertura média</span><span id="status-metropolitana">● <b>Metropolitana</b> · Boa cobertura</span><span id="status-sul">● <b>Sul</b> · Baixa presença</span></div><div class="heat-legend"><span><i style="background:#5aaf78"></i>Boa cobertura</span><span><i style="background:#f0c552"></i>Cobertura média</span><span><i style="background:#d75252"></i>Baixa presença</span></div></div>
+              <div class="note">Em um projeto real, a análise cruzaria vendas, clientes, mix, regiões, frequência de compra e potencial de mercado para indicar onde agir primeiro.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta"><div class="cta-inner"><div><h2 style="font-size:36px">Vamos transformar dados em direção?</h2><p>O próximo passo é entender a operação atual e identificar onde uma solução personalizada pode gerar mais clareza.</p></div><div class="cta-actions"><a href="mailto:deborah@carminattisolucoes.com.br?subject=Contato%20-%20Carminatti%20Consultoria%20e%20Gest%C3%A3o">Enviar e-mail</a><a class="secondary" href="https://api.whatsapp.com/send?phone=5551993111645&amp;text=Ol%C3%A1%2C%20gostaria%20de%20conhecer%20melhor%20a%20Carminatti%20Consultoria%20e%20Gest%C3%A3o." target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a></div></div></div>
+      <footer><strong>Carminatti Consultoria e Gestão</strong><br>Clareza para decidir. Direção para crescer.<br><span>Material preparado para a Creimpol Distribuidora · Conteúdo demonstrativo e informações públicas.</span></footer>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const buttons = [...document.querySelectorAll('.tab-btn')];
+      const panels = [...document.querySelectorAll('.tab-panel')];
+      buttons.forEach(button => button.addEventListener('click', () => {
+        buttons.forEach(item => item.setAttribute('aria-selected', String(item === button)));
+        panels.forEach(panel => panel.classList.toggle('active', panel.id === button.getAttribute('aria-controls')));
+      }));
+      const regiao = document.getElementById('regiao');
+      const clientes = document.getElementById('clientes');
+      const ticket = document.getElementById('ticket');
+      const regionData = { Norte: { level: 1 }, Serra: { level: 1 }, Metropolitana: { level: 2 }, Sul: { level: 0 } };
+      const regionIds = { Norte: 'norte', Serra: 'serra', Metropolitana: 'metropolitana', Sul: 'sul' };
+      const heatColors = ['#D75252', '#F0C552', '#5AAF78'];
+      const heatLabels = ['Baixa presença', 'Cobertura média', 'Boa cobertura'];
+      const update = () => {
+        const newClients = Number(clientes.value), averageTicket = Number(ticket.value), revenue = newClients * averageTicket;
+        const formattedRevenue = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(revenue);
+        const formattedTicket = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(averageTicket);
+        const selected = regiao.value;
+        Object.entries(regionData).forEach(([name, data]) => {
+          const gain = name === selected ? Math.round(newClients / 30) : 0;
+          const level = Math.min(2, data.level + gain);
+          const region = document.getElementById(`heat-${regionIds[name]}`);
+          region.style.fill = heatColors[level];
+          region.classList.toggle('selected', name === selected);
+          const status = document.getElementById(`status-${regionIds[name]}`);
+          status.innerHTML = `<span style="color:${heatColors[level]}">●</span> <b>${name}</b> · ${heatLabels[level]}`;
+        });
+        document.getElementById('clientesLabel').textContent = newClients;
+        document.getElementById('ticketLabel').textContent = formattedTicket;
+        document.getElementById('resultado').textContent = formattedRevenue;
+        document.getElementById('resultadoTexto').textContent = `Se a Creimpol conquistasse ${newClients} novos clientes na ${regiao.value}, com ticket médio mensal de ${formattedTicket}.`;
+        document.getElementById('opportunity-dot').setAttribute('r', String(6 + Math.round(averageTicket / 1500)));
+      };
+      [regiao, clientes, ticket].forEach(input => input.addEventListener('input', update));
+      update();
+      const links = [...document.querySelectorAll('.nav a')];
+      const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+      links.forEach(link => link.addEventListener('click', event => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', link.getAttribute('href'));
+      }));
+      if (location.hash) links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === location.hash));
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)); } }), { rootMargin: '-25% 0px -65% 0px' });
+      sections.forEach(section => observer.observe(section));
+    })();
+  </script>
+</body>
+</html>
